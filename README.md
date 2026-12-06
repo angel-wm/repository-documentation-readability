@@ -1,5 +1,9 @@
 # Repository Documentation Readability
 
+[Ver versión en español](README.es.md)
+
+[![Latest GitHub release](https://img.shields.io/github/v/release/angel-wm/repository-documentation-readability?logo=github)](https://github.com/angel-wm/repository-documentation-readability/releases/latest) [![License CC0-1.0](https://img.shields.io/badge/License-CC0--1.0-blue)](LICENSE)
+
 Practical guidance for clear, readable, and mobile-friendly repository documentation.
 
 This project focuses on **how technical repository documentation is presented**: how to explain difficult material without removing technical detail, structure a README for progressive reading, and choose appropriately between prose, tables, procedures, code blocks, text trees, and Mermaid diagrams.
