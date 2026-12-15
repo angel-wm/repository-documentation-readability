@@ -1,4 +1,4 @@
-# Repository Documentation Readability
+# Repository Documentation Readability (RDR)
 
 [English](README.md) · **Español**
 
@@ -44,6 +44,8 @@ tu-repositorio/
 
 Copia también `references/`. Esos archivos permiten que la skill instalada se use por sí sola cuando haga falta consultar la guía o los ejemplos.
 
+Una vez instalada, prueba «Aplica RDR para revisar este README». La descripción de la skill incluye la sigla RDR. Para invocarla de forma explícita usa `$repository-documentation-readability`.
+
 ## Usar la guía desde otro repositorio
 
 Para una tarea puntual sin instalación, basta indicar al lector qué guía debe usar. Una instrucción breve permite indicar el alcance.
@@ -56,9 +58,13 @@ Puedes enlazar a la [guía en español](docs/es/guia.md) o al [original en ingl�
 
 La guía reúne prácticas compatibles de Diátaxis, Standard Readme, The Good Docs Project y otras referencias de redacción técnica. Su alcance es la presentación de información técnica para que se pueda entender, recorrer y usar con el mismo rigor en pantallas estrechas y anchas. Consulta las [influencias y límites](docs/es/guia.md#influencias-y-límites).
 
+## Mantenimiento de la skill
+
+Para mantener la skill, edita la guía y los ejemplos originales en inglés. Con Python 3.10 o posterior, ejecuta `python scripts/validate.py --sync` para regenerar las copias con sus rutas locales. Antes de publicar, ejecuta `python scripts/validate.py` para detectar diferencias, enlaces locales en línea rotos, secciones ausentes y bloques de código sin cerrar. La comprobación funciona sin conexión y sin modificar archivos. Usar la skill no requiere Python.
+
 ## Estado
 
-La guía define la versión **0.2** en `main`. Las etiquetas Git y las releases identifican versiones fijas. La rama `main` puede seguir cambiando después de publicar una release.
+La guía define la versión **0.3** en `main`. Las etiquetas Git y las releases identifican versiones fijas. La rama `main` puede seguir cambiando después de publicar una release.
 
 Para sugerir una corrección o mejora, [abre un issue en GitHub](https://github.com/angel-wm/repository-documentation-readability/issues).
 

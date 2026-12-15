@@ -54,20 +54,13 @@ La lista permite recorrer o copiar el procedimiento directamente. Un diagrama de
 
 ## Ejemplo 3. Estructurar una recuperación
 
-**Antes.** El texto menciona Redis, los registros y la carga de variables sin indicar qué síntoma justifica cada acción.
+**Antes.** Un párrafo mezcla el significado del código de salida `2`, la corrección de filas rechazadas y la búsqueda del informe.
 
-**Después.**
+**Después.** Si Data Relay termina con el código `2`, las filas aceptadas ya están en el almacén. Repetir la importación conserva la unicidad de las claves `vendor_id + recorded_at` que no cambiaron.
 
 | Síntoma | Causa probable | Acción | Cómo verificar |
 | --- | --- | --- | --- |
-| El worker termina con un error de conexión a Redis | Redis está detenido | Inicia el servicio Redis configurado | Reintenta y comprueba que el error de conexión desapareció |
-| El worker intenta conectarse al host equivocado | `REDIS_URL` es incorrecta | Corrige `REDIS_URL` en el entorno | Revisa el host activo sin exponer credenciales y reintenta |
-| Los cambios del entorno se ignoran | La terminal conserva valores anteriores | Recarga el entorno o abre otra terminal | Inicia el worker y verifica que usa el valor actualizado |
+| El informe muestra filas rechazadas | Valores de origen inválidos | Corrige el CSV según los motivos de `reports/rejected.csv` y repite la importación | El código `0` indica que se aceptaron todas las filas |
+| No encuentras el informe | Estás en otro directorio | Localiza el directorio desde el que se ejecutó la importación | Abre `reports/rejected.csv` desde allí |
 
-Si el síntoma no coincide con ningún caso, revisa los registros de arranque antes de modificar más variables. Un worker saludable muestra el siguiente texto.
-
-```text
-ready
-```
-
-Al encadenar un síntoma observable, una corrección y una comprobación, el lector puede determinar si recuperó el servicio.
+El lector sabe qué se guardó antes de reintentar y puede elegir el paso adecuado según encuentre o no el informe.

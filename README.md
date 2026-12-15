@@ -1,4 +1,4 @@
-# Repository Documentation Readability
+# Repository Documentation Readability (RDR)
 
 [Ver versión en español](README.es.md)
 
@@ -36,6 +36,8 @@ It covers:
 ## Agent Skill
 
 For repeated AI-assisted documentation work, this repository also ships an installable skill at [`skills/repository-documentation-readability/`](skills/repository-documentation-readability/).
+
+Once installed, try “Apply RDR to review this README.” RDR is a shorthand in the skill description. For explicit invocation use `$repository-documentation-readability`.
 
 The skill uses progressive loading:
 
@@ -97,9 +99,13 @@ Instead, it concentrates on a narrower question:
 
 See [Influences and boundaries](GUIDE.md#influences-and-boundaries) for what the guide adopts from each source and what it deliberately leaves out.
 
+## Maintaining the skill
+
+Edit the canonical guide and examples, then run `python scripts/validate.py --sync` with Python 3.10+ to rebuild both copies with local links. Run `python scripts/validate.py` before publishing to check for drift, broken local inline links, missing headings and unclosed backtick fences. The check runs offline and leaves files unchanged. Python is only needed for maintenance.
+
 ## Status
 
-The guide currently defines version **0.2** on `main`. Fixed release snapshots are represented by Git tags and GitHub Releases. `main` may continue to evolve after a release.
+The guide currently defines version **0.3** on `main`. Fixed release snapshots are represented by Git tags and GitHub Releases. `main` may continue to evolve after a release.
 
 For corrections or suggestions, [open a GitHub issue](https://github.com/angel-wm/repository-documentation-readability/issues).
 

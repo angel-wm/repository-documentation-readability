@@ -2,7 +2,7 @@
 
 [README en español](../../README.es.md) · [Guía completa en inglés](../../GUIDE.md)
 
-**Versión de la guía: 0.2.** Esta adaptación en español recoge los criterios de presentación y revisión del documento original. Aplica primero las especificaciones, las estructuras requeridas y las fuentes autorizadas del proyecto. Luego organiza el texto para facilitar la tarea del lector.
+**Versión de la guía: 0.3.** Esta adaptación en español recoge los criterios de presentación y revisión del documento original. Aplica primero las especificaciones, las estructuras requeridas y las fuentes autorizadas del proyecto. Luego organiza el texto para facilitar la tarea del lector.
 
 - [Intención y audiencia](#intención-y-audiencia)
 - [Precisión técnica](#precisión-técnica)
@@ -75,7 +75,7 @@ Pon primero el objetivo y los requisitos previos. Ordena los pasos según sus de
 
 Distingue los comandos de su salida. Identifica los valores que el lector debe reemplazar. Usa el lenguaje del bloque de código que corresponda y coloca una nota de configuración cerca del paso en que se aplica.
 
-Para documentar un fallo, parte de algo observable. Identifica una causa probable, da una acción concreta y explica cómo comprobar la recuperación. Si el fallo sigue sin corresponder a un caso conocido, indica qué evidencia consultar antes de probar otros cambios. El [ejemplo de un worker que no inicia](ejemplos.md#ejemplo-3-estructurar-una-recuperación) muestra cómo hacerlo.
+Para documentar un fallo, parte de algo observable. Identifica una causa probable, da una acción concreta y explica cómo comprobar la recuperación. Si el fallo sigue sin corresponder a un caso conocido, indica qué evidencia consultar antes de probar otros cambios. El [ejemplo de una importación con filas rechazadas](ejemplos.md#ejemplo-3-estructurar-una-recuperación) muestra cómo hacerlo.
 
 ## Diagramas Mermaid
 
@@ -111,6 +111,10 @@ Publica las instrucciones extensas, la arquitectura detallada y los registros de
 Los [ejemplos de antes y después](ejemplos.md) ilustran cómo cambiar la presentación sin perder significado.
 
 ## Lista de revisión
+
+Conserva el idioma, el tono y las convenciones que ya funcionan. Si el texto cumple su propósito, déjalo intacto. Ordena los hallazgos por impacto y separa errores de sugerencias. Indica ubicación, consecuencia para el lector y corrección mínima.
+
+Contrasta las afirmaciones con las fuentes pertinentes del proyecto. Distingue lo implementado de los planes y ejemplos. Señala qué datos importantes quedaron sin verificar y evita exponer credenciales.
 
 - ¿Se entiende a quién le sirve el documento y qué puede hacer con él?
 - ¿El significado técnico, los requisitos y las fuentes autorizadas siguen siendo correctos?

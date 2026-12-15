@@ -1,6 +1,6 @@
 # Repository Documentation Readability Guide
 
-Guide version: **0.2**
+Guide version: **0.3**
 
 ## Purpose
 
@@ -700,7 +700,11 @@ Use the examples to understand the reasoning behind the transformations, not as 
 
 ## Review checklist
 
-Before considering a README or documentation refactor complete, check:
+Preserve effective language, voice and conventions. Leave content unchanged when it already serves the reader. Report defects separately from optional improvements, in order of impact. Give the location, reader consequence and smallest effective correction.
+
+Check claims against relevant source files, configuration, tests or documentation. Separate implemented behavior from plans and examples. Report material verification gaps and avoid exposing credentials.
+
+Apply the relevant checks to the affected content.
 
 - [ ] Is the reader's primary intent clear: learn, complete a task, look up facts, or understand?
 - [ ] Can the reader understand the purpose quickly?
