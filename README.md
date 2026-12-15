@@ -2,7 +2,7 @@
 
 [Ver versión en español](README.es.md)
 
-[![Latest GitHub release](https://img.shields.io/github/v/release/angel-wm/repository-documentation-readability?logo=github)](https://github.com/angel-wm/repository-documentation-readability/releases/latest) [![License CC0-1.0](https://img.shields.io/badge/License-CC0--1.0-blue)](LICENSE)
+[![Latest GitHub release](https://img.shields.io/github/v/release/angel-wm/repository-documentation-readability?logo=github)](https://github.com/angel-wm/repository-documentation-readability/releases/latest) [![License CC0-1.0](https://img.shields.io/badge/License-CC0--1.0-blue)](LICENSE) [![RDR agent skill](https://img.shields.io/badge/Agent_Skill-RDR-6E56CF)](skills/repository-documentation-readability/SKILL.md)
 
 Practical guidance for clear, readable, and mobile-friendly repository documentation.
 
