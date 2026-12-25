@@ -24,7 +24,7 @@ The [release workflow](../.github/workflows/rdr-release.yml) serves ten public r
 
 ## Scheduled checks and recovery
 
-Each consumer also checks every six hours at a staggered minute, and supports **Run workflow** on its default branch. If the dispatch secret is missing, publication logs a warning and these checks remain independent. GitHub may delay schedules or disable them in inactive public repositories. Re-enable the workflow and run it manually to catch up.
+Each consumer also checks on the first day of each month between 06:07 and 06:47 UTC at a staggered minute, and supports **Run workflow** on its default branch. If the dispatch secret is missing, publication logs a warning and these checks remain independent. GitHub may delay schedules or disable them in inactive public repositories. Re-enable the workflow and run it manually to catch up.
 
 The consumer uses its own GitHub token. It compares the three packaged files under `skills/repository-documentation-readability/` with the local copy under `.agents/skills/repository-documentation-readability/`. Local edits to these files are overwritten on the next successful sync. A match produces no commit. Changes are committed together on the default branch with a check against concurrent branch updates. Standard push workflows generally do not run for commits made by this token.
 
