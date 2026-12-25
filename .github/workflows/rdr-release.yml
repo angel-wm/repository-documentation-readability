@@ -1,0 +1,109 @@
+name: RDR release and sync
+on:
+  release:
+    types: [published]
+  workflow_call:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  notify:
+    if: github.repository == 'angel-wm/repository-documentation-readability' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'release' && !github.event.release.prerelease))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Notify approved consumers of the latest stable release
+        env:
+          GH_TOKEN: ${{ secrets.RDR_DISPATCH_TOKEN }}
+        run: |
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::warning::RDR_DISPATCH_TOKEN is absent. Consumers will sync on their schedules."
+            exit 0
+          fi
+          failed=0
+          while read -r repo branch; do
+            gh api -X POST "repos/angel-wm/$repo/actions/workflows/rdr-sync.yml/dispatches" -f ref="$branch" || failed=1
+          done <<'TARGETS'
+          online-retail-sales-analysis main
+          angel-wm main
+          urban-mobility-analytics main
+          codex-harness master
+          ProcureFlow main
+          ai-repository-context main
+          gridpulse-energy-analytics main
+          AdventureWorks-Excel-Business-Intelligence main
+          pricepulse-retail-intelligence main
+          EnterpriseFlow-ERP-Integration-Business-Data-Platform main
+          TARGETS
+          exit "$failed"
+
+  sync:
+    if: github.repository_owner == 'angel-wm' && github.repository != 'angel-wm/repository-documentation-readability' && github.ref_name == github.event.repository.default_branch
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Compare and atomically update the three installed files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, re, subprocess
+
+          source = 'angel-wm/repository-documentation-readability'
+          repo = os.environ['GITHUB_REPOSITORY']
+          branch = os.environ['GITHUB_REF_NAME']
+          if repo.split('/')[1] not in ["online-retail-sales-analysis","angel-wm","urban-mobility-analytics","codex-harness","ProcureFlow","ai-repository-context","gridpulse-energy-analytics","AdventureWorks-Excel-Business-Intelligence","pricepulse-retail-intelligence","EnterpriseFlow-ERP-Integration-Business-Data-Platform"]:
+              raise SystemExit('Repository outside the approved consumer list')
+
+          def api(endpoint, payload=None):
+              cmd = ['gh', 'api', endpoint]
+              if payload is not None:
+                  cmd += ['--input', '-']
+              return json.loads(subprocess.check_output(cmd, input=json.dumps(payload).encode() if payload else None))
+
+          def latest():
+              return api(f'repos/{source}/releases/latest')['tag_name']
+
+          tag = latest()
+          if not re.fullmatch(r'v?[0-9]+[.][0-9]+[.][0-9]+', tag):
+              raise SystemExit('Expected a stable semantic version tag')
+          def tree(project, ref):
+              data = api(f'repos/{project}/git/trees/{ref}?recursive=1')
+              if data['truncated']:
+                  raise SystemExit('Incomplete tree')
+              return {item['path']: item for item in data['tree'] if item['type'] != 'tree'}
+
+          prefix = 'skills/repository-documentation-readability/'
+          files = {'SKILL.md', 'references/GUIDE.md', 'references/before-after.md'}
+          head = api(f'repos/{repo}/commits/{branch}')['sha']
+          remote, local = tree(source, tag), tree(repo, head)
+          if {p[len(prefix):] for p in remote if p.startswith(prefix)} != files:
+              raise SystemExit('Release layout changed. Review before syncing.')
+          changes = []
+          for name in sorted(files):
+              path = '.agents/' + prefix + name
+              new, old = remote[prefix + name], local[path]
+              if new['mode'] != '100644' or old['mode'] != '100644':
+                  raise SystemExit('Expected regular installed files')
+              if new['sha'] == old['sha']:
+                  continue
+              blob = api(f"repos/{source}/git/blobs/{new['sha']}")
+              contents = base64.b64decode(blob['content'])
+              if not contents.strip() or (name == 'SKILL.md' and b'name: repository-documentation-readability' not in contents):
+                  raise SystemExit('Invalid RDR content')
+              changes.append({'path': path, 'contents': base64.b64encode(contents).decode()})
+          if not changes:
+              print(f'{repo} already matches RDR {tag}')
+          else:
+              if latest() != tag:
+                  raise SystemExit('Release changed during sync. Retry.')
+              data = {'branch': {'repositoryNameWithOwner': repo, 'branchName': branch},
+                      'expectedHeadOid': head, 'message': {'headline': f'docs: sync RDR skill to {tag}'},
+                      'fileChanges': {'additions': changes}}
+              query = 'mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { url } } }'
+              result = api('graphql', {'query': query, 'variables': {'input': data}})
+              print(result['data']['createCommitOnBranch']['commit']['url'])
+          PY
